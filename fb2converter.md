@@ -149,3 +149,6 @@ DESTINATION:
 Exports built-in resources (example configuration, style sheets, fonts, etc.) for customization. With --debug option will export all built-in resources, even non-customizable.
 ```
 Сохраняет встроенные ресурсы в указанную директорию (с конфигурационным файлом) для последующей настройки "под себя". Указывая на входе глобальную опцию "--config" с путем к конфигурационному файлу можно переключиться на свои ресурсы частично или полностью меняя поведение программы. Сохраненный конфигурационный файл содержит [полную документацию](https://github.com/rupor-github/fb2converter/blob/master/static/configuration.toml) по конфигурации.
+
+### Поддержка MyHomeLib 
+Архивы Windows дистрибутивов приготовлены для прямой распаковки в "MyhomeLib\converters" директорию и содержат 2 дополнительных программы-wrappers: fb2mobi.exe и fb2epub.exe. Эти дополнительные утилиты служат для запуска fb2c.exe из-под myhomelib. Они конвертируют опции командной строки и могут подбирать конфигурацию в виде fb2mobi.toml и fb2epub.toml из директорий, откуда они запущены.
