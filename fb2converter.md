@@ -32,8 +32,10 @@ GLOBAL OPTIONS:
    --version, -v           print the version
 ```
 
-Глобальные опции работают со всеми командами, но каждая команда дополнительно может иметь свои опции. Справка по команде получается при запуске `fb2c help КОМАНДА` или `fb2c КОМАНДА -h`. Например для convert:
+Глобальные опции работают со всеми командами, но каждая команда дополнительно может иметь свои опции. Справка по команде получается при запуске `fb2c help КОМАНДА` или `fb2c КОМАНДА -h`.
+## Коротко о командах
 
+### convert
 ```
 NAME:
    fb2c.exe convert - Converts FB2 file(s) to specified format
@@ -60,10 +62,6 @@ DESTINATION:
     always a path, output file name(s) and extension will be derived from other parameters
     if absent - current working directory
 ```
-
-## Коротко о командах
-
-### convert
 Основная функциональность конвертера - позволяет конвертировать файл, директорию с файлами, все файлы из zip архива, все файлы из директории и zip архивов в этой директории рекурсивно с сохранением относительных путей в поддиректориях и без оных...
 
 * Если указан fb2 файл - он будет конвертирован
@@ -74,13 +72,80 @@ DESTINATION:
 Архивы в архивах будут пропущены!
 
 ### transfer
+```
+NAME:
+   fb2c.exe transfer - Prepares EPUB file(s) for transfer (Kindle only!)
+
+USAGE:
+   fb2c.exe transfer [command options] SOURCE [DESTINATION]
+
+OPTIONS:
+   --to TYPE  conversion output TYPE (supported types: azw3, mobi) (default: "mobi")
+   --nodirs   when producing output do not keep input directory structure
+   --stk      send converted file to kindle (mobi only)
+   --ow       continue even if destination exits, overwrite files
+
+SOURCE:
+    path to epub file(s) to process, following formats are supported:
+        path to a file: [path]file.epub
+        path to a directory: [path]directory - recursively process all files under directory (symbolic links are not followed)
+
+DESTINATION:
+    always a path, output file name(s) and extension will be derived from other parameters
+    if absent - current working directory
+
+Presently no processing of input files is performed - not even unpacking, so most of program functionality is disabled.
+This command is a mere convenience wrapper to simplify transfer of files to Kindle over USB or mail.
+```
 Так как отправка epub файла на Kindle требует дополнительный усилий - эта команда попытается напустить kindlegen na epub файл/файлы, после чего последует стандартная обработка, как в команде *convert*. Никакой предварительной обработки epub не производится, большая часть функциональности конвертера в этом режиме недоступна.
 
 ### synccover
+```
+NAME:
+   fb2c.exe synccovers - Extracts thumbnails from documents (Kindle only!)
+
+USAGE:
+   fb2c.exe synccovers [command options] SOURCE
+
+OPTIONS:
+   --width value   width of the resulting thumbnail (default: 330) (default: 330)
+   --height value  height of the resulting thumbnail (default: 470) (default: 470)
+   --stretch       do not preserve thumbnail aspect ratio when resizing
+
+
+SOURCE:
+  directory on mounted device to look for books
+
+Synchronizes kindle thumbnails with books already in Kindle memory so Kindle home page looks better.
+```
 Читает mobi/azw3 файлы из указанной директории, извлекает из них thumbnails и сохраняет их в системную директорию kindle. В результате grid view на устройстве выглядит "правильно". Указанный на входе путь должен вести на подключенное к компьютеру устройство!
 
 ### dumpconfig 
-Служит для отладки конфигурации, позволяя увидеть конфигурационные значения в том виде, в котором из будет использовать программа.
+```
+NAME:
+   fb2c.exe dumpconfig - Dumps active configuration (JSON)
+
+USAGE:
+   fb2c.exe dumpconfig DESTINATION
+
+DESTINATION:
+  file name to write configuration to, if absent - STDOUT
+
+Produces file with actual configuration values to be used by the program. To see configuration after parsing but before anything else use --debug option.
+```
+Служит для отладки конфигурации, позволяя увидеть конфигурационные значения в том виде, в котором из будет использовать программа. Результат всегда выводится в формате JSON.
 
 ### export
+```
+NAME:
+   fb2c.exe export - Exports built-in resources for customization
+
+USAGE:
+   fb2c.exe export DESTINATION
+
+DESTINATION:
+  existing path to export resources to, must be present
+
+Exports built-in resources (example configuration, style sheets, fonts, etc.) for customization. With --debug option will export all built-in resources, even non-customizable.
+```
 Сохраняет встроенные ресурсы в указанную директорию (с конфигурационным файлом) для последующей настройки "под себя". Указывая на входе глобальную опцию "--config" с путем к конфигурационному файлу можно переключиться на свои ресурсы частично или полностью меняя поведение программы. Сохраненный конфигурационный файл содержит [полную документацию](https://github.com/rupor-github/fb2converter/blob/master/static/configuration.toml) по конфигурации.
