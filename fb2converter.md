@@ -24,7 +24,7 @@ USAGE:
    fb2c.exe [global options] command [command options] [arguments...]
 
 VERSION:
-   0.94 (go1.11.4) : fc76c4f7550877216ad925bc0b340a381c11700c
+   Версия конжертера (Версия go runtime) : git sha
 
 COMMANDS:
      convert     Converts FB2 file(s) to specified format
@@ -53,7 +53,7 @@ USAGE:
    fb2c.exe convert [command options] SOURCE [DESTINATION]
 
 OPTIONS:
-   --to TYPE  conversion output TYPE (supported types: epub, azw3, mobi) (default: "epub")
+   --to TYPE  conversion output TYPE (supported types: epub, kepub, azw3, mobi) (default: "epub")
    --nodirs   when producing output do not keep input directory structure
    --stk      send converted file to kindle (mobi only)
    --ow       continue even if destination exits, overwrite files
