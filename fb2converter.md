@@ -24,7 +24,7 @@ USAGE:
    fb2c.exe [global options] command [command options] [arguments...]
 
 VERSION:
-   Версия конжертера (Версия go runtime) : git sha
+   Версия конвертера (Версия go runtime) : git sha
 
 COMMANDS:
      convert     Converts FB2 file(s) to specified format
